@@ -31,7 +31,7 @@
             flex-direction: column;
             justify-content: space-between;
             align-items: center;
-            padding: 14px;
+            padding: 12px;
             position: relative;
         }
 
@@ -55,15 +55,15 @@
                 180deg,
                 rgba(0, 0, 0, 0.14) 0%,
                 rgba(0, 0, 0, 0) 34%,
-                rgba(0, 0, 0, 0) 60%,
-                rgba(0, 0, 0, 0.44) 100%
+                rgba(0, 0, 0, 0) 58%,
+                rgba(0, 0, 0, 0.46) 100%
             );
             z-index: 1;
             pointer-events: none;
         }
 
         /* =========================================================
-           3. 상단 우측 컨트롤 버튼 (배경 전환 & 소리 토글)
+           3. 상단 우측 컨트롤 버튼 (크고 선명한 필 버튼)
            ========================================================= */
         .top-bar {
             width: 100%;
@@ -73,29 +73,58 @@
             align-items: center;
             gap: 10px;
             z-index: 10;
+            flex-wrap: wrap;
+        }
+
+        /* 화면 켜짐 유지(Wake Lock) 활성 상태 배지 */
+        .wake-badge {
+            background: rgba(16, 185, 129, 0.38);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1.5px solid rgba(52, 211, 153, 0.72);
+            color: #ecfdf5;
+            padding: 9px 14px;
+            border-radius: 999px;
+            font-size: 0.98rem;
+            font-weight: 800;
+            line-height: 1.1;
+            white-space: nowrap;
+            display: none;
+            align-items: center;
+            gap: 5px;
+            margin-right: auto;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+        }
+
+        .wake-badge.is-active {
+            display: inline-flex;
         }
 
         .top-pill-btn {
-            background: rgba(15, 23, 42, 0.48);
+            background: rgba(15, 23, 42, 0.52);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
-            border: 1.5px solid rgba(255, 255, 255, 0.28);
+            border: 1.5px solid rgba(255, 255, 255, 0.32);
             color: #ffffff;
             padding: 11px 16px;
             border-radius: 999px;
-            font-size: 1.05rem;
+            font-size: 1.15rem;
             font-weight: 800;
+            line-height: 1.1;
+            white-space: nowrap;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 6px;
             cursor: pointer;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
             transition: background-color 0.2s ease, transform 0.1s ease;
         }
 
         .top-pill-btn:hover {
-            background: rgba(15, 23, 42, 0.68);
+            background: rgba(15, 23, 42, 0.72);
         }
 
         .top-pill-btn:active {
@@ -103,43 +132,43 @@
         }
 
         /* =========================================================
-           4. 하단 초고시인성 슬림 타이머 패널 (화면 75% 이상 배경 노출)
+           4. 하단 초고시인성 슬림 타이머 도크 (화면 상단·중앙 배경 보존)
            ========================================================= */
         .bottom-panel {
             width: 100%;
-            max-width: 500px;
+            max-width: 560px;
             background: rgba(15, 23, 42, 0.42);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
-            border: 1.5px solid rgba(255, 255, 255, 0.25);
+            border: 1.5px solid rgba(255, 255, 255, 0.28);
             border-radius: 26px;
-            padding: 14px 16px 16px;
-            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.36);
+            padding: 12px 14px 14px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
             z-index: 10;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 10px;
+            gap: 9px;
         }
 
-        /* 대형 디지털 시계 숫자 (MM:SS) */
+        /* 초대형 디지털 시계 숫자 (MM:SS) */
         .clock-display {
             font-variant-numeric: tabular-nums;
-            font-size: clamp(3.7rem, 14.5vw, 5.4rem);
-            font-weight: 800;
-            line-height: 1;
+            font-size: clamp(4.8rem, 20vw, 7.2rem);
+            font-weight: 900;
+            line-height: 0.96;
             letter-spacing: 2px;
             color: #ffffff;
-            text-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+            text-shadow: 0 5px 18px rgba(0, 0, 0, 0.68), 0 2px 4px rgba(0, 0, 0, 0.5);
             text-align: center;
             padding: 2px 0;
         }
 
-        /* 선명한 진행률 바 */
+        /* 시계 바로 아래 얇은 진행률 게이지 */
         .progress-track {
             width: 100%;
-            height: 8px;
-            background: rgba(255, 255, 255, 0.2);
+            height: 7px;
+            background: rgba(255, 255, 255, 0.22);
             border-radius: 999px;
             overflow: hidden;
         }
@@ -165,14 +194,17 @@
             width: 100%;
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
+            gap: 7px;
         }
 
         .adj-btn {
-            min-height: 52px;
+            min-height: 54px;
+            padding: 0 4px;
             border-radius: 15px;
-            font-size: clamp(1.1rem, 3.6vw, 1.32rem);
+            font-size: clamp(1.25rem, 4.5vw, 1.55rem);
             font-weight: 800;
+            line-height: 1;
+            white-space: nowrap;
             color: #ffffff;
             cursor: pointer;
             display: flex;
@@ -186,47 +218,48 @@
         }
 
         .adj-minus {
-            background: rgba(244, 63, 94, 0.36);
-            border: 1.5px solid rgba(251, 113, 133, 0.58);
-            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.38);
+            background: rgba(244, 63, 94, 0.42);
+            border: 1.5px solid rgba(251, 113, 133, 0.65);
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.48);
         }
 
         .adj-minus:hover {
-            background: rgba(244, 63, 94, 0.52);
+            background: rgba(244, 63, 94, 0.58);
         }
 
         .adj-plus {
-            background: rgba(16, 185, 129, 0.36);
-            border: 1.5px solid rgba(52, 211, 153, 0.58);
-            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.38);
+            background: rgba(16, 185, 129, 0.42);
+            border: 1.5px solid rgba(52, 211, 153, 0.65);
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.48);
         }
 
         .adj-plus:hover {
-            background: rgba(16, 185, 129, 0.52);
+            background: rgba(16, 185, 129, 0.58);
         }
 
-        /* 3열 메인 실행 버튼 (시작 / 다시 / 0 초기화) */
+        /* 3행: 메인 실행 버튼 (시작 / 다시 / 0 초기화) */
         .action-grid {
             width: 100%;
             display: grid;
-            grid-template-columns: 1.25fr 1fr 1.15fr;
-            gap: 8px;
+            grid-template-columns: 1.25fr 0.95fr 1.15fr;
+            gap: 7px;
         }
 
         .main-btn {
-            min-height: 60px;
+            min-height: 62px;
+            padding: 0 6px;
             border: none;
             border-radius: 17px;
-            font-size: clamp(1.12rem, 3.6vw, 1.3rem);
-            font-weight: 800;
+            font-size: clamp(1.2rem, 4.2vw, 1.5rem);
+            font-weight: 900;
+            line-height: 1;
+            white-space: nowrap;
             color: #ffffff;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 5px;
-            white-space: nowrap;
-            padding: 0 8px;
             transition: transform 0.1s ease, filter 0.15s ease, background 0.2s ease;
         }
 
@@ -236,33 +269,33 @@
 
         .btn-start {
             background: linear-gradient(135deg, #10b981, #059669);
-            box-shadow: 0 6px 20px rgba(5, 150, 105, 0.42);
-            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+            box-shadow: 0 6px 20px rgba(5, 150, 105, 0.45);
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
         }
 
         .btn-start.is-running {
             background: linear-gradient(135deg, #f59e0b, #d97706);
-            box-shadow: 0 6px 20px rgba(217, 119, 6, 0.42);
+            box-shadow: 0 6px 20px rgba(217, 119, 6, 0.45);
         }
 
         .btn-reuse {
-            background: rgba(255, 255, 255, 0.24);
-            border: 1.5px solid rgba(255, 255, 255, 0.38);
-            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+            background: rgba(255, 255, 255, 0.26);
+            border: 1.5px solid rgba(255, 255, 255, 0.45);
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
         }
 
         .btn-reuse:hover {
-            background: rgba(255, 255, 255, 0.34);
+            background: rgba(255, 255, 255, 0.36);
         }
 
         .btn-zero {
-            background: rgba(239, 68, 68, 0.38);
-            border: 1.5px solid rgba(252, 165, 165, 0.52);
-            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.38);
+            background: rgba(239, 68, 68, 0.44);
+            border: 1.5px solid rgba(252, 165, 165, 0.6);
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
         }
 
         .btn-zero:hover {
-            background: rgba(239, 68, 68, 0.54);
+            background: rgba(239, 68, 68, 0.6);
         }
 
         /* =========================================================
@@ -271,12 +304,12 @@
         @keyframes panelPulse {
             0%, 100% {
                 transform: scale(1);
-                border-color: rgba(255, 255, 255, 0.25);
+                border-color: rgba(255, 255, 255, 0.28);
             }
             50% {
-                transform: scale(1.025);
+                transform: scale(1.022);
                 border-color: #fbbf24;
-                box-shadow: 0 0 32px rgba(251, 191, 36, 0.92);
+                box-shadow: 0 0 34px rgba(251, 191, 36, 0.95);
             }
         }
 
@@ -297,19 +330,19 @@
 
         .burst-emoji {
             position: fixed;
-            font-size: 32px;
+            font-size: 34px;
             pointer-events: none;
             z-index: 30;
             animation: emojiBurst 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
         @media (max-width: 390px) {
-            body { padding: 10px; }
-            .top-pill-btn { padding: 9px 13px; font-size: 0.95rem; }
-            .bottom-panel { padding: 12px; gap: 8px; }
-            .minute-grid, .second-grid, .action-grid { gap: 6px; }
-            .adj-btn { min-height: 48px; font-size: 1.02rem; }
-            .main-btn { min-height: 54px; font-size: 1.05rem; }
+            body { padding: 8px; }
+            .top-pill-btn { padding: 10px 13px; font-size: 1.05rem; }
+            .bottom-panel { padding: 10px 10px 12px; gap: 7px; border-radius: 22px; }
+            .minute-grid, .second-grid, .action-grid { gap: 5px; }
+            .adj-btn { min-height: 50px; padding: 0 2px; font-size: 1.18rem; }
+            .main-btn { min-height: 56px; padding: 0 4px; font-size: 1.15rem; }
         }
     </style>
 </head>
@@ -321,11 +354,12 @@
 
     <!-- 상단 우측 컨트롤 바 -->
     <header class="top-bar">
-        <button type="button" id="btnSwitchPet" class="top-pill-btn">🐱/🐶 동물 전환</button>
-        <button type="button" id="btnToggleSound" class="top-pill-btn">🔊 소리 큼</button>
+        <span id="wakeLockBadge" class="wake-badge">☀️ 화면유지 ON</span>
+        <button type="button" id="btnSwitchPet" class="top-pill-btn">🐾 배경 전환</button>
+        <button type="button" id="btnToggleSound" class="top-pill-btn">🔊 소리 켜짐</button>
     </header>
 
-    <!-- 하단 초고시인성 타이머 패널 -->
+    <!-- 하단 초고시인성 타이머 도크 -->
     <main id="bottomPanel" class="bottom-panel">
         <div id="clockDisplay" class="clock-display">03:00</div>
 
@@ -442,7 +476,7 @@
             ];
 
             // =========================================================================
-            // 2. High-DPI 실시간 캔버스 렌더러 (상단 34% 위치 배치 + 크로스페이드)
+            // 2. High-DPI 실시간 캔버스 렌더러 (상단 34% 위치 배치 + 10초 크로스페이드)
             // =========================================================================
             const canvas = document.getElementById("petCanvas");
             const ctx = canvas.getContext("2d");
@@ -597,14 +631,14 @@
                 ctx.fillStyle = sun;
                 ctx.fillRect(0, 0, cw, ch);
 
-                // 4) 귀여운 동물 배치: 상단 중앙 (33% 높이) - 하단 패널에 절대 가리지 않음
+                // 4) 귀여운 동물 배치: 상단 중앙 (34% 높이) - 하단 도크에 절대 가리지 않음
                 const breatheOffset = Math.sin(tSec * 2.1) * 5;
                 const breatheScale = 1 + Math.sin(tSec * 2.1) * 0.015;
                 const tiltAngle = Math.sin(tSec * 1.1) * 0.028;
 
                 const centerX = cw * 0.5;
-                const centerY = ch * 0.33 + breatheOffset;
-                const baseScale = (Math.min(cw, ch * 0.85) / 335) * breatheScale;
+                const centerY = ch * 0.34 + breatheOffset;
+                const baseScale = (Math.min(cw, ch * 0.85) / 340) * breatheScale;
 
                 ctx.save();
                 ctx.translate(centerX, centerY);
@@ -841,6 +875,68 @@
             const btnZeroReset = document.getElementById("btnZeroReset");
             const btnSwitchPet = document.getElementById("btnSwitchPet");
             const btnToggleSound = document.getElementById("btnToggleSound");
+            const wakeLockBadge = document.getElementById("wakeLockBadge");
+
+            // =========================================================================
+            // 3-1. 화면 꺼짐 방지 (Screen Wake Lock API) 제어
+            // =========================================================================
+            let wakeLockSentinel = null;
+
+            function updateWakeLockBadge(isActive) {
+                if (!wakeLockBadge) return;
+                if (isActive) {
+                    wakeLockBadge.classList.add("is-active");
+                } else {
+                    wakeLockBadge.classList.remove("is-active");
+                }
+            }
+
+            async function requestWakeLock() {
+                try {
+                    if (!("wakeLock" in navigator) || !navigator.wakeLock) {
+                        updateWakeLockBadge(false);
+                        return;
+                    }
+                    if (wakeLockSentinel) {
+                        updateWakeLockBadge(true);
+                        return;
+                    }
+                    const sentinel = await navigator.wakeLock.request("screen");
+                    wakeLockSentinel = sentinel;
+                    updateWakeLockBadge(true);
+
+                    sentinel.addEventListener("release", function () {
+                        if (wakeLockSentinel === sentinel) {
+                            wakeLockSentinel = null;
+                        }
+                        updateWakeLockBadge(false);
+                    });
+                } catch (e) {
+                    wakeLockSentinel = null;
+                    updateWakeLockBadge(false);
+                }
+            }
+
+            async function releaseWakeLock() {
+                try {
+                    if (wakeLockSentinel) {
+                        const sentinel = wakeLockSentinel;
+                        wakeLockSentinel = null;
+                        await sentinel.release();
+                    }
+                } catch (e) {
+                    wakeLockSentinel = null;
+                } finally {
+                    updateWakeLockBadge(false);
+                }
+            }
+
+            // 다른 탭/앱에서 돌아왔을 때 타이머가 실행 중이면 Wake Lock 자동 재요청
+            document.addEventListener("visibilitychange", function () {
+                if (document.visibilityState === "visible" && isRunning) {
+                    requestWakeLock();
+                }
+            });
 
             // =========================================================================
             // 4. Web Audio 고출력 다중 차임 알람 엔진
@@ -979,7 +1075,6 @@
 
                 remainingSeconds = Math.max(0, Math.min(MAX_SECONDS, remainingSeconds + delta));
 
-                // 정지/일시정지 상태에서 맞춘 시간은 즉시 savedSeconds로 저장
                 if (!isRunning) {
                     savedSeconds = remainingSeconds;
                     saveSecondsToStorage(savedSeconds);
@@ -994,6 +1089,7 @@
                     clearInterval(countdownInterval);
                     countdownInterval = null;
                 }
+                releaseWakeLock();
                 btnStartPause.textContent = "▶ 시작";
                 btnStartPause.classList.remove("is-running");
                 renderClock();
@@ -1033,6 +1129,7 @@
 
                 ensureAudio();
                 isRunning = true;
+                requestWakeLock();
                 btnStartPause.textContent = "⏸ 일시정지";
                 btnStartPause.classList.add("is-running");
                 renderClock();
@@ -1051,7 +1148,6 @@
                             playLoudChimeAlarm();
                             triggerCelebration();
 
-                            // 알람 종료 후 바로 재사용할 수 있도록 savedSeconds 자동 복원
                             autoRestoreTimer = setTimeout(function () {
                                 remainingSeconds = savedSeconds;
                                 bottomPanel.classList.remove("celebrating");
@@ -1062,20 +1158,20 @@
                 }, 1000);
             }
 
-            // 마지막 셋팅 시간으로 복원 ([↺ 다시])
             function reuseSavedTime() {
                 clearAutoRestore();
                 stopCountdown();
+                releaseWakeLock();
                 bottomPanel.classList.remove("celebrating");
                 playTapBeep(660, 0.06);
                 remainingSeconds = savedSeconds;
                 renderClock();
             }
 
-            // 완전히 00:00으로 초기화 ([0 초기화])
             function resetToZero() {
                 clearAutoRestore();
                 stopCountdown();
+                releaseWakeLock();
                 bottomPanel.classList.remove("celebrating");
                 playTapBeep(440, 0.07);
                 remainingSeconds = 0;
@@ -1114,7 +1210,7 @@
 
             btnToggleSound.addEventListener("click", function () {
                 soundEnabled = !soundEnabled;
-                btnToggleSound.textContent = soundEnabled ? "🔊 소리 큼" : "🔇 음소거";
+                btnToggleSound.textContent = soundEnabled ? "🔊 소리 켜짐" : "🔇 소리 꺼짐";
                 if (soundEnabled) {
                     playTapBeep(840, 0.06);
                 }
